@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">LeagueWidget</string>
+    <string name="widget_name">League Rank</string>
+    <string name="widget_description">Ranked Solo/Duo rank and win rate</string>
+</resources>
