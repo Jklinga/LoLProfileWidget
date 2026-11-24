@@ -59,23 +59,12 @@ class StatsRepository(private val context: Context) {
         }
     }
 
-    /**
-     * Fetch fresh stats and save them.
-     *
-     * TODO (milestone 5): replace the fake data with a real call to the Riot API
-     *  (or your Cloudflare Worker). For now it makes up numbers so you can see
-     *  tap-to-refresh working on the widget.
-     */
     suspend fun refresh() {
-        save(
-            Stats(
-                tier = "GOLD",
-                rank = "II",
-                lp = (0..99).random(),
-                wins = (100..130).random(),
-                losses = (90..120).random(),
-                updatedAt = System.currentTimeMillis(),
-            )
-        )
+        val stats = getSoloStats(
+            puuid = "qYHKPfR1xNwItXuo7xs-xVVg6jV0Htxt9FDJTsnYm9iD7Qv2RVmxdrZyR_gkBeMTJw-F-OraGH4r-Q",
+            key = "RGAPI-519d680d-2081-4a0b-b5a1-effa7ea411a3",
+        )?: return
+        save(stats)
+
     }
 }

@@ -46,6 +46,13 @@ class MainActivity : ComponentActivity() {
                         Button(onClick = { RefreshWorker.refreshNow(applicationContext) }) {
                             Text("Refresh now")
                         }
+                        Button(
+                            onClick = {
+
+                            }
+                        ){
+
+                        }
                         Text(
                             "Add the widget: long-press your home screen → Widgets → LeagueWidget.",
                             style = MaterialTheme.typography.bodySmall,
