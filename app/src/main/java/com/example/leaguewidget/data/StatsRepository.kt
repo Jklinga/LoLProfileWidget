@@ -3,6 +3,7 @@ package com.example.leaguewidget.data
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import com.example.leaguewidget.BuildConfig
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -61,8 +62,8 @@ class StatsRepository(private val context: Context) {
 
     suspend fun refresh() {
         val stats = getSoloStats(
-            puuid = "qYHKPfR1xNwItXuo7xs-xVVg6jV0Htxt9FDJTsnYm9iD7Qv2RVmxdrZyR_gkBeMTJw-F-OraGH4r-Q",
-            key = "RGAPI-519d680d-2081-4a0b-b5a1-effa7ea411a3",
+            puuid = BuildConfig.DEFAULT_PUUID,
+            key = API_KEY,
         )?: return
         save(stats)
 

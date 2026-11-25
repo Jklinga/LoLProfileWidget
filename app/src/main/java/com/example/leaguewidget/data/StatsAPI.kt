@@ -1,5 +1,7 @@
 package com.example.leaguewidget.data
 
+import android.annotation.SuppressLint
+import com.example.leaguewidget.BuildConfig
 import java.net.HttpURLConnection
 import java.net.URL
 import org.json.JSONArray
@@ -8,7 +10,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 
-// Dev key "RGAPI-519d680d-2081-4a0b-b5a1-effa7ea411a3"
+// Dev key comes from local.properties (key=...), expires every 24h
+val API_KEY: String = BuildConfig.RIOT_API_KEY
 // Account puuid "qYHKPfR1xNwItXuo7xs-xVVg6jV0Htxt9FDJTsnYm9iD7Qv2RVmxdrZyR_gkBeMTJw-F-OraGH4r-Q"
 
 /*
@@ -26,6 +29,7 @@ Pummi/FIN?api_key=RGAPI-519d680d-2081-4a0b-b5a1-effa7ea411a3
 */
 
 // Generic helper: send a GET request with the key, return the response text
+@SuppressLint("SuspiciousIndentation")
 suspend fun get(url: String, apiKey: String):
         String = withContext(Dispatchers.IO) {
     val conn = URL(url).openConnection() as
