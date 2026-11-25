@@ -1,1 +1,5 @@
 /LolAPI.txt
+.gradle/
+local.properties
+build/
+**/build/
