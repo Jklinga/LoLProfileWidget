@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LeagueWidget"
+rootProject.name = "LoLProfileWidget"
 include(":app")
  

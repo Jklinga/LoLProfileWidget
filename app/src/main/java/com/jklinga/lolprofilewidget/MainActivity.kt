@@ -1,4 +1,4 @@
-package com.example.leaguewidget
+package com.jklinga.lolprofilewidget
 
 import android.net.Uri
 import android.os.Bundle
@@ -35,10 +35,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.glance.appwidget.updateAll
-import com.example.leaguewidget.data.Profile
-import com.example.leaguewidget.data.StatsRepository
-import com.example.leaguewidget.widget.LeagueWidget
-import com.example.leaguewidget.work.RefreshWorker
+import com.jklinga.lolprofilewidget.data.Profile
+import com.jklinga.lolprofilewidget.data.StatsRepository
+import com.jklinga.lolprofilewidget.widget.LeagueWidget
+import com.jklinga.lolprofilewidget.work.RefreshWorker
 import java.util.Locale
 import kotlinx.coroutines.launch
 

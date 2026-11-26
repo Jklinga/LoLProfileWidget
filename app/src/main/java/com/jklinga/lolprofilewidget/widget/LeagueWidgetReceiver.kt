@@ -1,9 +1,9 @@
-package com.example.leaguewidget.widget
+package com.jklinga.lolprofilewidget.widget
 
 import android.content.Context
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import com.example.leaguewidget.work.RefreshWorker
+import com.jklinga.lolprofilewidget.work.RefreshWorker
 
 /** Registered in AndroidManifest.xml. The launcher sends widget events here. */
 class LeagueWidgetReceiver : GlanceAppWidgetReceiver() {

@@ -1,4 +1,4 @@
-package com.example.leaguewidget.work
+package com.jklinga.lolprofilewidget.work
 
 import android.content.Context
 import android.util.Log
@@ -12,8 +12,8 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import com.example.leaguewidget.data.StatsRepository
-import com.example.leaguewidget.widget.LeagueWidget
+import com.jklinga.lolprofilewidget.data.StatsRepository
+import com.jklinga.lolprofilewidget.widget.LeagueWidget
 import java.util.concurrent.TimeUnit
 
 /** Background job: fetch stats -> save to DataStore -> redraw all widgets. */

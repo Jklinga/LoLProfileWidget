@@ -1,7 +1,7 @@
-package com.example.leaguewidget.data
+package com.jklinga.lolprofilewidget.data
 
 import android.annotation.SuppressLint
-import com.example.leaguewidget.BuildConfig
+import com.jklinga.lolprofilewidget.BuildConfig
 import java.net.HttpURLConnection
 import java.net.URL
 import org.json.JSONArray

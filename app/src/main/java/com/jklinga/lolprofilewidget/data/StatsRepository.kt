@@ -1,4 +1,4 @@
-package com.example.leaguewidget.data
+package com.jklinga.lolprofilewidget.data
 
 import android.content.Context
 import android.util.Log

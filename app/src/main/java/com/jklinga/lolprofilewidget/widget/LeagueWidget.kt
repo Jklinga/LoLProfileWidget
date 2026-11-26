@@ -1,4 +1,4 @@
-package com.example.leaguewidget.widget
+package com.jklinga.lolprofilewidget.widget
 
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -24,8 +24,8 @@ import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import com.example.leaguewidget.data.Profile
-import com.example.leaguewidget.data.StatsRepository
+import com.jklinga.lolprofilewidget.data.Profile
+import com.jklinga.lolprofilewidget.data.StatsRepository
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
