@@ -1,9 +1,10 @@
 /LolAPI.txt
 *.iml
-.gradle
+.gradle/
 .kotlin
 local.properties
-/build
+build/
+**/build/
 /captures
 .externalNativeBuild
 .cxx
