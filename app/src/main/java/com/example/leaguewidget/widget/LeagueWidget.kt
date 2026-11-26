@@ -24,7 +24,7 @@ import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import com.example.leaguewidget.data.Stats
+import com.example.leaguewidget.data.Profile
 import com.example.leaguewidget.data.StatsRepository
 import java.text.DateFormat
 import java.util.Date
@@ -41,17 +41,17 @@ class LeagueWidget : GlanceAppWidget() {
 
         provideContent {
             // Collect the Flow so the widget recomposes whenever new data is saved.
-            val stats by repo.stats.collectAsState(initial = null)
+            val profile by repo.selectedProfile.collectAsState(initial = null)
 
             GlanceTheme {
-                WidgetContent(stats)
+                WidgetContent(profile)
             }
         }
     }
 }
 
 @Composable
-private fun WidgetContent(stats: Stats?) {
+private fun WidgetContent(profile: Profile?) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
@@ -61,9 +61,20 @@ private fun WidgetContent(stats: Stats?) {
             .clickable(actionRunCallback<RefreshAction>()),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        val stats = profile?.stats
+        if (profile != null) {
+            Text(
+                profile.riotId,
+                style = TextStyle(fontSize = 11.sp, color = GlanceTheme.colors.onSurfaceVariant),
+            )
+        }
         if (stats == null) {
             Text(
-                "No data yet",
+                when {
+                    profile == null -> "No profile"
+                    profile.lastFetched > 0 -> "Unranked"
+                    else -> "No data yet"
+                },
                 style = TextStyle(
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
@@ -71,7 +82,7 @@ private fun WidgetContent(stats: Stats?) {
                 ),
             )
             Text(
-                "Tap to refresh",
+                if (profile == null) "Add one in the app" else "Tap to refresh",
                 style = TextStyle(fontSize = 12.sp, color = GlanceTheme.colors.onSurfaceVariant),
             )
         } else {

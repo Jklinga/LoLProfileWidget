@@ -46,11 +46,17 @@ suspend fun get(url: String, apiKey: String):
     }
 }
 
-// Call 1: get the puuid
-suspend fun getPuuid(name: String, tag: String, key: String):
-        String {
-            val text = get("https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/$name/$tag", key)
-    return JSONObject(text).getString("puuid")
+// Call 1: Riot ID -> account (puuid + properly-cased name/tag)
+data class Account(val puuid: String, val gameName: String, val tagLine: String)
+
+suspend fun getAccount(name: String, tag: String, key: String): Account {
+    val text = get("https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/$name/$tag", key)
+    val o = JSONObject(text)
+    return Account(
+        puuid = o.getString("puuid"),
+        gameName = o.optString("gameName", name),
+        tagLine = o.optString("tagLine", tag),
+    )
 }
 
 

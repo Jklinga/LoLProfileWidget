@@ -23,7 +23,7 @@ class RefreshWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result = try {
-        StatsRepository(applicationContext).refresh()
+        StatsRepository(applicationContext).refreshAll()
         LeagueWidget().updateAll(applicationContext)
         Result.success()
     } catch (e: Exception) {
