@@ -6,7 +6,7 @@ import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
 import com.jklinga.lolprofilewidget.work.RefreshWorker
 
-/** Runs when the widget is tapped. */
+/** Runs when the widget's refresh button is tapped. */
 class RefreshAction : ActionCallback {
     override suspend fun onAction(
         context: Context,

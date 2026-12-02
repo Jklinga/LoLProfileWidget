@@ -11,6 +11,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.ColorFilter
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.action.actionRunCallback
@@ -18,6 +19,7 @@ import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Row
@@ -75,25 +77,48 @@ private fun WidgetContent(profile: Profile?) {
     val stats = profile?.stats
     val emblem = stats?.let { emblemFor(it.tier) }
 
-    Row(
+    // Tapping anywhere cycles profiles; the refresh button has its own click,
+    // which takes priority over the background one.
+    Box(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(GlanceTheme.colors.widgetBackground)
             .cornerRadius(16.dp)
-            .padding(12.dp)
-            .clickable(actionRunCallback<RefreshAction>()),
-        verticalAlignment = Alignment.CenterVertically,
+            .clickable(actionRunCallback<CycleProfileAction>()),
     ) {
-        if (emblem != null) {
-            Image(
-                provider = ImageProvider(emblem),
-                contentDescription = stats.tier,
-                contentScale = ContentScale.Fit,
-                modifier = GlanceModifier.size(56.dp),
-            )
-            Spacer(GlanceModifier.width(10.dp))
+        Row(
+            modifier = GlanceModifier.fillMaxSize().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (emblem != null) {
+                Image(
+                    provider = ImageProvider(emblem),
+                    contentDescription = stats.tier,
+                    contentScale = ContentScale.Fit,
+                    modifier = GlanceModifier.size(56.dp),
+                )
+                Spacer(GlanceModifier.width(10.dp))
+            }
+            StatsText(profile)
         }
-        StatsText(profile)
+        Box(
+            modifier = GlanceModifier.fillMaxSize().padding(4.dp),
+            contentAlignment = Alignment.BottomEnd,
+        ) {
+            Image(
+                provider = ImageProvider(R.drawable.ic_refresh),
+                contentDescription = "Refresh",
+                colorFilter = ColorFilter.tint(GlanceTheme.colors.onSurfaceVariant),
+                // 32dp tap target with 7dp padding -> 18dp visible icon.
+                modifier = GlanceModifier
+                    .size(32.dp)
+                    .padding(7.dp)
+                    .clickable(
+                        actionRunCallback<RefreshAction>(),
+                        rippleOverride = R.drawable.no_ripple, // no press animation
+                    ),
+            )
+        }
     }
 }
 
