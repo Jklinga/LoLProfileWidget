@@ -9,6 +9,8 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.Image
+import androidx.glance.ImageProvider
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.action.actionRunCallback
@@ -17,17 +19,20 @@ import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
+import androidx.glance.layout.ContentScale
+import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
+import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import com.jklinga.lolprofilewidget.R
 import com.jklinga.lolprofilewidget.data.Profile
 import com.jklinga.lolprofilewidget.data.StatsRepository
-import java.text.DateFormat
-import java.util.Date
 import java.util.Locale
 
 // NOTE: In this file, only use androidx.glance.* UI imports.
@@ -50,9 +55,27 @@ class LeagueWidget : GlanceAppWidget() {
     }
 }
 
+/** Maps a Riot tier ("GOLD", "MASTER", ...) to its emblem drawable, or null if unknown. */
+private fun emblemFor(tier: String): Int? = when (tier.uppercase()) {
+    "IRON" -> R.drawable.rank_iron
+    "BRONZE" -> R.drawable.rank_bronze
+    "SILVER" -> R.drawable.rank_silver
+    "GOLD" -> R.drawable.rank_gold
+    "PLATINUM" -> R.drawable.rank_platinum
+    "EMERALD" -> R.drawable.rank_emerald
+    "DIAMOND" -> R.drawable.rank_diamond
+    "MASTER" -> R.drawable.rank_master
+    "GRANDMASTER" -> R.drawable.rank_grandmaster
+    "CHALLENGER" -> R.drawable.rank_challenger
+    else -> null
+}
+
 @Composable
 private fun WidgetContent(profile: Profile?) {
-    Column(
+    val stats = profile?.stats
+    val emblem = stats?.let { emblemFor(it.tier) }
+
+    Row(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(GlanceTheme.colors.widgetBackground)
@@ -61,11 +84,31 @@ private fun WidgetContent(profile: Profile?) {
             .clickable(actionRunCallback<RefreshAction>()),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (emblem != null) {
+            Image(
+                provider = ImageProvider(emblem),
+                contentDescription = stats.tier,
+                contentScale = ContentScale.Fit,
+                modifier = GlanceModifier.size(56.dp),
+            )
+            Spacer(GlanceModifier.width(10.dp))
+        }
+        StatsText(profile)
+    }
+}
+
+@Composable
+private fun StatsText(profile: Profile?) {
+    Column(verticalAlignment = Alignment.CenterVertically) {
         val stats = profile?.stats
         if (profile != null) {
             Text(
                 profile.riotId,
-                style = TextStyle(fontSize = 11.sp, color = GlanceTheme.colors.onSurfaceVariant),
+                style = TextStyle(
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = GlanceTheme.colors.onSurface,
+                ),
             )
         }
         if (stats == null) {
@@ -88,7 +131,6 @@ private fun WidgetContent(profile: Profile?) {
         } else {
             val tier = stats.tier.lowercase().replaceFirstChar { it.uppercase() }
             val wr = String.format(Locale.US, "%.1f", stats.winRate)
-            val time = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(stats.updatedAt))
 
             Text(
                 "$tier ${stats.rank} · ${stats.lp} LP",
@@ -102,11 +144,6 @@ private fun WidgetContent(profile: Profile?) {
             Text(
                 "WR $wr%  ·  ${stats.wins}W ${stats.losses}L",
                 style = TextStyle(fontSize = 13.sp, color = GlanceTheme.colors.onSurface),
-            )
-            Spacer(GlanceModifier.height(2.dp))
-            Text(
-                "Updated $time",
-                style = TextStyle(fontSize = 11.sp, color = GlanceTheme.colors.onSurfaceVariant),
             )
         }
     }
