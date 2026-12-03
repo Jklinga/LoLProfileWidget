@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -32,6 +33,7 @@ import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider
 import com.jklinga.lolprofilewidget.R
 import com.jklinga.lolprofilewidget.data.Profile
 import com.jklinga.lolprofilewidget.data.StatsRepository
@@ -157,14 +159,17 @@ private fun StatsText(profile: Profile?) {
             val tier = stats.tier.lowercase().replaceFirstChar { it.uppercase() }
             val wr = String.format(Locale.US, "%.1f", stats.winRate)
 
-            Text(
-                "$tier ${stats.rank} · ${stats.lp} LP",
-                style = TextStyle(
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = GlanceTheme.colors.onSurface,
-                ),
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "$tier ${stats.rank} · ${stats.lp} LP",
+                    style = TextStyle(
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = GlanceTheme.colors.onSurface,
+                    ),
+                )
+                LpChangeText(profile.lpChangeToday() ?: 0)
+            }
             Spacer(GlanceModifier.height(2.dp))
             Text(
                 "WR $wr%  ·  ${stats.wins}W ${stats.losses}L",
@@ -172,4 +177,28 @@ private fun StatsText(profile: Profile?) {
             )
         }
     }
+}
+
+private val LpGain = ColorProvider(Color(0xFF2EBD59))
+private val LpLoss = ColorProvider(Color(0xFFE5484D))
+
+/** Today's LP change: green when up, red when down, neutral at 0. */
+@Composable
+private fun LpChangeText(change: Int) {
+    Text(
+        when {
+            change > 0 -> "  +$change"
+            change < 0 -> "  $change" // already has the minus sign
+            else -> "  ±0"
+        },
+        style = TextStyle(
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            color = when {
+                change > 0 -> LpGain
+                change < 0 -> LpLoss
+                else -> GlanceTheme.colors.onSurfaceVariant
+            },
+        ),
+    )
 }
